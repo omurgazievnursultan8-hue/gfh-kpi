@@ -1,0 +1,49 @@
+databaseChangeLog:
+  - changeSet:
+      id: 012-seed-system-settings
+      author: gfh
+      changes:
+        - insert: { tableName: system_settings, columns: [
+            { column: { name: setting_key, value: password_min_length } },
+            { column: { name: setting_value, value: "10" } },
+            { column: { name: description, value: "Minimum password length" } } ] }
+        - insert: { tableName: system_settings, columns: [
+            { column: { name: setting_key, value: password_expiry_days } },
+            { column: { name: setting_value, value: "90" } },
+            { column: { name: description, value: "Password validity period in days" } } ] }
+        - insert: { tableName: system_settings, columns: [
+            { column: { name: setting_key, value: password_history_size } },
+            { column: { name: setting_value, value: "5" } },
+            { column: { name: description, value: "Number of previous passwords disallowed for reuse" } } ] }
+        - insert: { tableName: system_settings, columns: [
+            { column: { name: setting_key, value: session_access_token_minutes } },
+            { column: { name: setting_value, value: "15" } },
+            { column: { name: description, value: "Access token lifetime in minutes" } } ] }
+        - insert: { tableName: system_settings, columns: [
+            { column: { name: setting_key, value: session_refresh_token_days } },
+            { column: { name: setting_value, value: "7" } },
+            { column: { name: description, value: "Refresh token lifetime in days" } } ] }
+        - insert: { tableName: system_settings, columns: [
+            { column: { name: setting_key, value: session_idle_timeout_minutes } },
+            { column: { name: setting_value, value: "30" } },
+            { column: { name: description, value: "Auto-logout after inactivity, minutes (frontend-enforced)" } } ] }
+        - insert: { tableName: system_settings, columns: [
+            { column: { name: setting_key, value: login_max_attempts } },
+            { column: { name: setting_value, value: "5" } },
+            { column: { name: description, value: "Failed login attempts before lockout" } } ] }
+        - insert: { tableName: system_settings, columns: [
+            { column: { name: setting_key, value: login_block_duration_minutes } },
+            { column: { name: setting_value, value: "30" } },
+            { column: { name: description, value: "Account lockout duration in minutes" } } ] }
+        - insert: { tableName: system_settings, columns: [
+            { column: { name: setting_key, value: password_reset_token_minutes } },
+            { column: { name: setting_value, value: "30" } },
+            { column: { name: description, value: "Password reset token lifetime in minutes" } } ] }
+        - insert: { tableName: system_settings, columns: [
+            { column: { name: setting_key, value: pdpa_current_version } },
+            { column: { name: setting_value, value: "1.0" } },
+            { column: { name: description, value: "Current PDPA consent policy version" } } ] }
+      rollback:
+        - delete:
+            tableName: system_settings
+            where: "setting_key IN ('password_min_length','password_expiry_days','password_history_size','session_access_token_minutes','session_refresh_token_days','session_idle_timeout_minutes','login_max_attempts','login_block_duration_minutes','password_reset_token_minutes','pdpa_current_version')"

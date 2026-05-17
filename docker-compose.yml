@@ -1,0 +1,15 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: gfh-kpi-postgres
+    environment:
+      POSTGRES_DB: gfh_kpi
+      POSTGRES_USER: gfh
+      POSTGRES_PASSWORD: gfh
+    ports:
+      - "5434:5432"
+    volumes:
+      - gfh-kpi-pgdata:/var/lib/postgresql/data
+
+volumes:
+  gfh-kpi-pgdata:

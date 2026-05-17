@@ -1,0 +1,21 @@
+databaseChangeLog:
+  - changeSet:
+      id: 009-create-pdpa-consents
+      author: gfh
+      changes:
+        - createTable:
+            tableName: pdpa_consents
+            columns:
+              - column: { name: id, type: BIGINT, autoIncrement: true, constraints: { primaryKey: true, nullable: false } }
+              - column: { name: user_id, type: BIGINT, constraints: { nullable: false } }
+              - column: { name: accepted_at, type: TIMESTAMP WITH TIME ZONE, defaultValueComputed: CURRENT_TIMESTAMP, constraints: { nullable: false } }
+              - column: { name: version, type: VARCHAR(50), constraints: { nullable: false } }
+              - column: { name: ip_address, type: VARCHAR(64) }
+        - addForeignKeyConstraint:
+            constraintName: fk_pdpa_consents_user
+            baseTableName: pdpa_consents
+            baseColumnNames: user_id
+            referencedTableName: users
+            referencedColumnNames: id
+      rollback:
+        - dropTable: { tableName: pdpa_consents }

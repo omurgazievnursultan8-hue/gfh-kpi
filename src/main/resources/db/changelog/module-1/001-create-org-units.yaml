@@ -1,0 +1,20 @@
+databaseChangeLog:
+  - changeSet:
+      id: 001-create-org-units
+      author: gfh
+      changes:
+        - createTable:
+            tableName: org_units
+            columns:
+              - column: { name: id, type: BIGINT, autoIncrement: true, constraints: { primaryKey: true, nullable: false } }
+              - column: { name: name_ru, type: VARCHAR(255), constraints: { nullable: false } }
+              - column: { name: name_kg, type: VARCHAR(255), constraints: { nullable: false } }
+              - column: { name: type, type: VARCHAR(50), constraints: { nullable: false } }
+              - column: { name: parent_id, type: BIGINT }
+              - column: { name: head_user_id, type: BIGINT }
+              - column: { name: version, type: BIGINT, defaultValueNumeric: 0, constraints: { nullable: false } }
+              - column: { name: created_at, type: TIMESTAMP WITH TIME ZONE, defaultValueComputed: CURRENT_TIMESTAMP, constraints: { nullable: false } }
+        - sql:
+            sql: "ALTER TABLE org_units ADD CONSTRAINT ck_org_units_type CHECK (type IN ('BLOCK','DEPARTMENT','UNIT'))"
+      rollback:
+        - dropTable: { tableName: org_units }

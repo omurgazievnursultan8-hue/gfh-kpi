@@ -1,0 +1,53 @@
+spring:
+  application:
+    name: gfh-kpi-backend
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5434/gfh_kpi}
+    username: ${DB_USER:gfh}
+    password: ${DB_PASSWORD:gfh}
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: Asia/Bishkek
+  liquibase:
+    change-log: classpath:db/changelog/db.changelog-master.yaml
+  jackson:
+    time-zone: Asia/Bishkek
+    default-property-inclusion: non_null
+
+server:
+  port: 8080
+  forward-headers-strategy: framework
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+
+app:
+  jwt:
+    secret: ${APP_JWT_SECRET:change-me-to-a-32-byte-minimum-secret-value}
+    access-token-minutes: 15
+    refresh-token-days: 7
+  cookie:
+    secure: true
+    same-site: Strict
+  rate-limit:
+    login-max-attempts: 5
+    login-window-minutes: 15
+  initial-admin:
+    email: ${INITIAL_ADMIN_EMAIL:}
+    password: ${INITIAL_ADMIN_PASSWORD:}
+
+logging:
+  level:
+    com.gfh.kpi: INFO

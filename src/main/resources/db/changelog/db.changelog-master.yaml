@@ -1,0 +1,25 @@
+databaseChangeLog:
+  - include:
+      file: db/changelog/module-1/001-create-org-units.yaml
+  - include:
+      file: db/changelog/module-1/002-create-users.yaml
+  - include:
+      file: db/changelog/module-1/003-add-circular-fks.yaml
+  - include:
+      file: db/changelog/module-1/004-create-refresh-tokens.yaml
+  - include:
+      file: db/changelog/module-1/005-create-login-attempts.yaml
+  - include:
+      file: db/changelog/module-1/006-create-password-reset-tokens.yaml
+  - include:
+      file: db/changelog/module-1/007-create-system-settings.yaml
+  - include:
+      file: db/changelog/module-1/008-create-audit-log.yaml
+  - include:
+      file: db/changelog/module-1/009-create-pdpa-consents.yaml
+  - include:
+      file: db/changelog/module-1/010-create-indices.yaml
+  - include:
+      file: db/changelog/module-1/011-audit-log-append-only-trigger.yaml
+  - include:
+      file: db/changelog/module-1/012-seed-system-settings.yaml

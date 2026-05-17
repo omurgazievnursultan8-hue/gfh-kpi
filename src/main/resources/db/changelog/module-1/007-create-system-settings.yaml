@@ -1,0 +1,15 @@
+databaseChangeLog:
+  - changeSet:
+      id: 007-create-system-settings
+      author: gfh
+      changes:
+        - createTable:
+            tableName: system_settings
+            columns:
+              - column: { name: id, type: BIGINT, autoIncrement: true, constraints: { primaryKey: true, nullable: false } }
+              - column: { name: setting_key, type: VARCHAR(100), constraints: { nullable: false, unique: true } }
+              - column: { name: setting_value, type: VARCHAR(255), constraints: { nullable: false } }
+              - column: { name: description, type: TEXT }
+              - column: { name: updated_at, type: TIMESTAMP WITH TIME ZONE, defaultValueComputed: CURRENT_TIMESTAMP, constraints: { nullable: false } }
+      rollback:
+        - dropTable: { tableName: system_settings }

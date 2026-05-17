@@ -1,0 +1,14 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5434/gfh_kpi
+    username: gfh
+    password: gfh
+
+app:
+  cookie:
+    secure: false
+
+logging:
+  level:
+    com.gfh.kpi: DEBUG
+    org.springframework.security: DEBUG

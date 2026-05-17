@@ -1,0 +1,21 @@
+databaseChangeLog:
+  - changeSet:
+      id: 011-audit-log-append-only-trigger
+      author: gfh
+      changes:
+        - sql:
+            splitStatements: false
+            sql: |
+              CREATE OR REPLACE FUNCTION gfh_block_audit_mutation()
+              RETURNS TRIGGER AS $$
+              BEGIN
+                  RAISE EXCEPTION 'audit_log is append-only: % not allowed', TG_OP;
+              END;
+              $$ LANGUAGE plpgsql;
+
+              CREATE TRIGGER trg_audit_log_append_only
+              BEFORE UPDATE OR DELETE ON audit_log
+              FOR EACH ROW EXECUTE FUNCTION gfh_block_audit_mutation();
+      rollback:
+        - sql: DROP TRIGGER IF EXISTS trg_audit_log_append_only ON audit_log
+        - sql: DROP FUNCTION IF EXISTS gfh_block_audit_mutation()

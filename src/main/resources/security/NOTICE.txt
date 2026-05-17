@@ -1,0 +1,3 @@
+top-10000-passwords.txt is the "10k-most-common.txt" list from SecLists
+(https://github.com/danielmiessler/SecLists), licensed MIT. Vendored as a
+static build asset; not fetched at runtime.

@@ -1,0 +1,56 @@
+databaseChangeLog:
+  - changeSet:
+      id: 010-create-indices
+      author: gfh
+      changes:
+        - createIndex:
+            indexName: idx_org_units_parent_id
+            tableName: org_units
+            columns: [{ column: { name: parent_id } }]
+        - createIndex:
+            indexName: idx_org_units_head_user_id
+            tableName: org_units
+            columns: [{ column: { name: head_user_id } }]
+        - createIndex:
+            indexName: idx_users_unit_id
+            tableName: users
+            columns: [{ column: { name: unit_id } }]
+        - createIndex:
+            indexName: idx_users_manager_id
+            tableName: users
+            columns: [{ column: { name: manager_id } }]
+        - createIndex:
+            indexName: idx_users_is_active
+            tableName: users
+            columns: [{ column: { name: is_active } }]
+        - createIndex:
+            indexName: idx_refresh_tokens_user_id
+            tableName: refresh_tokens
+            columns: [{ column: { name: user_id } }]
+        - createIndex:
+            indexName: idx_login_attempts_email_attempted
+            tableName: login_attempts
+            columns: [{ column: { name: email } }, { column: { name: attempted_at } }]
+        - createIndex:
+            indexName: idx_login_attempts_ip_attempted
+            tableName: login_attempts
+            columns: [{ column: { name: ip_address } }, { column: { name: attempted_at } }]
+        - createIndex:
+            indexName: idx_audit_log_user_id
+            tableName: audit_log
+            columns: [{ column: { name: user_id } }]
+        - createIndex:
+            indexName: idx_pdpa_consents_user_id
+            tableName: pdpa_consents
+            columns: [{ column: { name: user_id } }]
+      rollback:
+        - dropIndex: { indexName: idx_pdpa_consents_user_id, tableName: pdpa_consents }
+        - dropIndex: { indexName: idx_audit_log_user_id, tableName: audit_log }
+        - dropIndex: { indexName: idx_login_attempts_ip_attempted, tableName: login_attempts }
+        - dropIndex: { indexName: idx_login_attempts_email_attempted, tableName: login_attempts }
+        - dropIndex: { indexName: idx_refresh_tokens_user_id, tableName: refresh_tokens }
+        - dropIndex: { indexName: idx_users_is_active, tableName: users }
+        - dropIndex: { indexName: idx_users_manager_id, tableName: users }
+        - dropIndex: { indexName: idx_users_unit_id, tableName: users }
+        - dropIndex: { indexName: idx_org_units_head_user_id, tableName: org_units }
+        - dropIndex: { indexName: idx_org_units_parent_id, tableName: org_units }
